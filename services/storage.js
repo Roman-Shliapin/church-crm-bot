@@ -1,6 +1,7 @@
 // Сервіс для роботи з MongoDB (замість JSON файлів)
 import { getCollection } from "./database.js";
 import { logError, logSuccess } from "../utils/logger.js";
+import { currentSeasonFilter } from "../utils/season.js";
 
 // Назви колекцій в MongoDB
 const COLLECTIONS = {
@@ -397,9 +398,14 @@ export async function findActiveNeedByType(userId, type) {
   try {
     const collection = await getCollection(COLLECTIONS.NEEDS);
     const need = await collection.findOne({
-      userId: parseInt(userId),
-      type,
-      archived: { $ne: true },
+      $and: [
+        {
+          userId: parseInt(userId),
+          type,
+          archived: { $ne: true },
+        },
+        currentSeasonFilter(),
+      ],
     });
     if (!need) return null;
     const { _id, ...rest } = need;

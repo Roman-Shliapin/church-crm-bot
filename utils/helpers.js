@@ -1,4 +1,5 @@
 // Допоміжні функції
+import { currentSeason } from "./season.js";
 
 /**
  * Форматує повідомлення про заявку на допомогу
@@ -63,6 +64,7 @@ export function createNeed({ userId, name, baptism, phone, description, birthday
     type,
     date: new Date().toLocaleString("uk-UA"),
     createdAt,
+    season: currentSeason(),
     status: "нове",
   };
 }
